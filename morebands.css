@@ -10,7 +10,38 @@
   --yellow: #efbd32;
   --green: #4d8f64;
   --blue: #247b91;
+  --accent-text: var(--red-dark);
+  --green-text: var(--green);
+  --on-yellow: #28201d;
+  --outline: var(--ink);
+  --card: #fffdf7;
+  --surface-rgb: 255, 253, 247;
+  --cta: var(--yellow);
+  --evidence: rgba(77, 143, 100, 0.09);
+  --paper-glow: rgba(255, 253, 247, 0.85);
   --content: 1180px;
+  color-scheme: light dark;
+}
+
+/* The same sheet by lamplight. --red-dark, --red-button, --green and --yellow stay
+   put because they are fills under fixed text; only their text roles lighten. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #211a17;
+    --paper-deep: #312823;
+    --ink: #f5ebdc;
+    --muted: #c4b5a6;
+    --line: #55473f;
+    --red: #f07f70;
+    --accent-text: #f59a8c;
+    --green-text: #86c79b;
+    --outline: #9a8778;
+    --card: #312823;
+    --surface-rgb: 46, 37, 32;
+    --cta: #4b3815;
+    --evidence: rgba(134, 199, 155, 0.12);
+    --paper-glow: rgba(92, 74, 62, 0.35);
+  }
 }
 
 * {
@@ -55,7 +86,7 @@ body::after {
   inset: 0;
   opacity: 0.55;
   background:
-    radial-gradient(120% 80% at 50% 0%, rgba(255, 253, 247, 0.85), transparent 62%),
+    radial-gradient(120% 80% at 50% 0%, var(--paper-glow), transparent 62%),
     radial-gradient(100% 70% at 50% 100%, rgba(40, 32, 29, 0.07), transparent 60%),
     repeating-linear-gradient(
       101deg,
@@ -200,7 +231,7 @@ footer a:hover,
 footer a:focus-visible,
 .text-link:hover,
 .text-link:focus-visible {
-  color: var(--red-dark);
+  color: var(--accent-text);
 }
 
 .button {
@@ -247,7 +278,7 @@ footer a:focus-visible,
 
 .eyebrow {
   margin-bottom: 1rem;
-  color: var(--red-dark);
+  color: var(--accent-text);
   font-size: 0.82rem;
   font-weight: 800;
   letter-spacing: 0.14em;
@@ -274,9 +305,9 @@ footer a:focus-visible,
   justify-items: center;
   gap: 0.75rem;
   padding: 0.9rem 0.9rem 1rem;
-  border: 2px solid var(--ink);
+  border: 2px solid var(--outline);
   border-radius: 1.1rem;
-  background: #fffdf7;
+  background: var(--card);
   color: var(--ink);
   text-decoration: none;
   transition: transform 150ms ease, box-shadow 150ms ease;
@@ -284,12 +315,12 @@ footer a:focus-visible,
 
 .store:hover,
 .store:focus-visible {
-  box-shadow: 0 6px 0 var(--ink);
+  box-shadow: 0 6px 0 var(--outline);
   transform: translateY(-3px);
 }
 
 .store:focus-visible {
-  outline: 3px solid var(--red-dark);
+  outline: 3px solid var(--accent-text);
   outline-offset: 3px;
 }
 
@@ -329,7 +360,7 @@ footer a:focus-visible,
 }
 
 .stores-note a {
-  color: var(--red-dark);
+  color: var(--accent-text);
   font-weight: 750;
   text-underline-offset: 0.22em;
 }
@@ -348,7 +379,7 @@ footer a:focus-visible,
 .trust-list li::before {
   content: "✓";
   margin-right: 0.42rem;
-  color: var(--green);
+  color: var(--green-text);
   font-weight: 900;
 }
 
@@ -364,7 +395,7 @@ footer a:focus-visible,
      and the photo renders as a tall crop. */
   height: auto;
   aspect-ratio: 4 / 3;
-  border: 3px solid var(--ink);
+  border: 3px solid var(--outline);
   border-radius: 2.2rem 1rem 2.6rem 1.4rem;
   object-fit: cover;
 }
@@ -374,7 +405,7 @@ footer a:focus-visible,
   right: 1rem;
   bottom: 1rem;
   padding: 0.6rem 0.85rem;
-  border: 2px solid var(--ink);
+  border: 2px solid var(--outline);
   border-radius: 0.75rem;
   background: var(--paper);
   font-size: 0.88rem;
@@ -413,7 +444,7 @@ footer a:focus-visible,
 .mode {
   min-height: 300px;
   padding: clamp(1.35rem, 2.4vw, 2.1rem);
-  background: rgba(255, 253, 247, 0.72);
+  background: rgba(var(--surface-rgb), 0.72);
 }
 
 .mode p {
@@ -458,7 +489,7 @@ footer a:focus-visible,
   min-height: 280px;
   overflow: hidden;
   margin: 0;
-  border: 2px solid var(--ink);
+  border: 2px solid var(--outline);
   border-radius: 1rem;
   background: var(--paper-deep);
 }
@@ -483,7 +514,7 @@ footer a:focus-visible,
   bottom: 0.75rem;
   left: 0.75rem;
   padding: 0.45rem 0.7rem;
-  border: 2px solid var(--ink);
+  border: 2px solid var(--outline);
   border-radius: 0.55rem;
   background: var(--paper);
   font-family: Georgia, "Times New Roman", serif;
@@ -540,7 +571,7 @@ footer a:focus-visible,
   width: min(92vw, 860px);
   padding: 0;
   margin: auto;
-  border: 2px solid var(--ink);
+  border: 2px solid var(--outline);
   border-radius: 1.25rem;
   background: var(--paper);
   color: var(--ink);
@@ -564,7 +595,7 @@ footer a:focus-visible,
   align-items: center;
   justify-content: space-between;
   padding: 0.9rem 1.25rem;
-  border-bottom: 2px solid var(--ink);
+  border-bottom: 2px solid var(--outline);
   background: var(--paper-deep);
 }
 
@@ -580,7 +611,7 @@ footer a:focus-visible,
   width: 40px;
   height: 40px;
   padding: 0;
-  border: 2px solid var(--ink);
+  border: 2px solid var(--outline);
   border-radius: 50%;
   background: var(--paper);
   color: var(--ink);
@@ -633,7 +664,7 @@ body.modal-open {
 
 .privacy-grid li {
   padding-top: 1.1rem;
-  border-top: 3px solid var(--ink);
+  border-top: 3px solid var(--outline);
 }
 
 .privacy-grid h3 {
@@ -655,13 +686,13 @@ body.modal-open {
 }
 
 .privacy-footnote a {
-  color: var(--red-dark);
+  color: var(--accent-text);
   font-weight: 700;
   text-underline-offset: 0.22em;
 }
 
 .video-link {
-  color: var(--red-dark);
+  color: var(--accent-text);
   font-weight: 700;
   text-decoration: underline;
   text-underline-offset: 0.22em;
@@ -700,9 +731,9 @@ body.modal-open {
   max-width: 34rem;
   margin: 2.25rem 0 1.75rem;
   padding: 1.4rem 1.5rem;
-  border: 2px solid var(--ink);
+  border: 2px solid var(--outline);
   border-radius: 1.1rem;
-  background: rgba(255, 253, 247, 0.7);
+  background: rgba(var(--surface-rgb), 0.7);
   list-style: none;
 }
 
@@ -729,7 +760,7 @@ body.modal-open {
 
 .android-status li:nth-child(2) span {
   background: var(--yellow);
-  color: var(--ink);
+  color: var(--on-yellow);
 }
 
 .android-status li:nth-child(3) span {
@@ -756,7 +787,7 @@ body.modal-open {
 }
 
 .android-note a {
-  color: var(--red-dark);
+  color: var(--accent-text);
   font-weight: 750;
   text-underline-offset: 0.22em;
 }
@@ -771,7 +802,7 @@ body.modal-open {
   width: min(220px, 60%);
   height: auto;
   border-radius: 2rem;
-  border: 3px solid var(--ink);
+  border: 3px solid var(--outline);
   transform: rotate(-3deg);
 }
 
@@ -793,9 +824,10 @@ body.modal-open {
   bottom: -1rem;
   max-width: 190px;
   padding: 0.9rem 1rem;
-  border: 2px solid var(--ink);
+  border: 2px solid var(--outline);
   border-radius: 0.75rem;
   background: var(--yellow);
+  color: var(--on-yellow);
   font-weight: 800;
   text-align: center;
   transform: rotate(-3deg);
@@ -823,7 +855,7 @@ body.modal-open {
 
 .parent-points div {
   padding-top: 1rem;
-  border-top: 3px solid var(--ink);
+  border-top: 3px solid var(--outline);
 }
 
 .parent-points dt {
@@ -846,9 +878,9 @@ body.modal-open {
   gap: clamp(1.5rem, 4vw, 3.5rem);
   margin-bottom: 4rem;
   padding: clamp(2rem, 5vw, 4rem);
-  border: 3px solid var(--ink);
+  border: 3px solid var(--outline);
   border-radius: 1.5rem;
-  background: var(--yellow);
+  background: var(--cta);
 }
 
 .final-cta > img {
@@ -909,9 +941,9 @@ footer nav {
 .no-ai {
   margin: 2rem 0 0;
   padding: 1.15rem 1.35rem;
-  border: 2px solid var(--ink);
+  border: 2px solid var(--outline);
   border-radius: 0.9rem;
-  background: rgba(255, 253, 247, 0.8);
+  background: rgba(var(--surface-rgb), 0.8);
   font-size: 1rem;
 }
 
@@ -968,9 +1000,9 @@ footer nav {
 .legal-summary {
   margin: clamp(2rem, 4vw, 3rem) 0 0;
   padding: clamp(1.5rem, 3vw, 2.25rem);
-  border: 3px solid var(--ink);
+  border: 3px solid var(--outline);
   border-radius: 1.25rem;
-  background: rgba(255, 253, 247, 0.78);
+  background: rgba(var(--surface-rgb), 0.78);
 }
 
 .legal-summary h2 {
@@ -999,7 +1031,7 @@ footer nav {
   content: "✓";
   position: absolute;
   left: 0;
-  color: var(--green);
+  color: var(--green-text);
   font-weight: 900;
 }
 
@@ -1008,7 +1040,7 @@ footer nav {
   padding: 1.5rem 1.75rem;
   border: 1px solid var(--line);
   border-radius: 1.25rem;
-  background: rgba(255, 253, 247, 0.6);
+  background: rgba(var(--surface-rgb), 0.6);
 }
 
 .legal-toc h2 {
@@ -1018,7 +1050,7 @@ footer nav {
   font-weight: 800;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--red-dark);
+  color: var(--accent-text);
 }
 
 .legal-toc ol {
@@ -1038,7 +1070,7 @@ footer nav {
 
 .legal-toc a:hover,
 .legal-toc a:focus-visible {
-  color: var(--red-dark);
+  color: var(--accent-text);
   text-decoration: underline;
 }
 
@@ -1090,7 +1122,7 @@ footer nav {
 }
 
 .legal-body a {
-  color: var(--red-dark);
+  color: var(--accent-text);
   font-weight: 650;
   text-underline-offset: 0.22em;
 }
@@ -1105,7 +1137,7 @@ footer nav {
   padding: 1.1rem 1.3rem;
   border-left: 3px solid var(--green);
   border-radius: 0 0.6rem 0.6rem 0;
-  background: rgba(77, 143, 100, 0.09);
+  background: var(--evidence);
   font-size: 0.96rem;
 }
 
@@ -1116,9 +1148,9 @@ footer nav {
 .legal-contact {
   margin-top: 1.2rem;
   padding: 1.2rem 1.4rem;
-  border: 2px solid var(--ink);
+  border: 2px solid var(--outline);
   border-radius: 0.9rem;
-  background: rgba(255, 253, 247, 0.75);
+  background: rgba(var(--surface-rgb), 0.75);
   font-style: normal;
   color: var(--muted);
   line-height: 1.7;
